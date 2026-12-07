@@ -274,3 +274,153 @@ document.addEventListener("DOMContentLoaded", () => {
     hitungTotal();
 
 });
+
+// ==============================
+// CEK STATUS LOGIN SAAT LOAD
+// ==============================
+
+window.onload = function () {
+
+    const loginStatus = localStorage.getItem("isLogin");
+    const username = localStorage.getItem("username");
+
+    if (loginStatus === "true") {
+
+        document.getElementById("authBtn").textContent =
+            "Logout";
+
+        document.getElementById("authBtn").onclick =
+            logout;
+
+        document.getElementById("userInfo").textContent =
+            "Halo, " + username;
+
+    }
+
+};
+
+// ==============================
+// BUKA MODAL LOGIN
+// ==============================
+
+function bukaLogin() {
+
+    document.getElementById("loginModal")
+        .style.display = "flex";
+
+}
+
+// ==============================
+// TUTUP MODAL LOGIN
+// ==============================
+
+function tutupLogin() {
+
+    document.getElementById("loginModal")
+        .style.display = "none";
+
+}
+
+// ==============================
+// LOGIN
+// ==============================
+
+function login() {
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value.trim();
+
+    // Akun Default
+    if (username === "admin" &&
+        password === "12345") {
+
+        localStorage.setItem("isLogin", "true");
+        localStorage.setItem("username", username);
+
+        document.getElementById("authBtn").textContent =
+            "Logout";
+
+        document.getElementById("authBtn").onclick =
+            logout;
+
+        document.getElementById("userInfo").textContent =
+            "Halo, " + username;
+
+        alert("Login Berhasil!");
+
+        tutupLogin();
+
+    } else {
+
+        alert("Username atau Password Salah!");
+
+    }
+
+}
+
+// ==============================
+// LOGOUT
+// ==============================
+
+function logout() {
+
+    const konfirmasi = confirm(
+        "Apakah Anda yakin ingin logout?"
+    );
+
+    if (konfirmasi) {
+
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("username");
+
+        document.getElementById("authBtn").textContent =
+            "Login";
+
+        document.getElementById("authBtn").onclick =
+            bukaLogin;
+
+        document.getElementById("userInfo").textContent =
+            "";
+
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+
+        alert("Logout Berhasil!");
+
+    }
+
+}
+
+// ==============================
+// TUTUP MODAL JIKA KLIK DI LUAR
+// ==============================
+
+window.addEventListener("click", function (event) {
+
+    const modal =
+        document.getElementById("loginModal");
+
+    if (event.target === modal) {
+
+        tutupLogin();
+
+    }
+
+});
+
+// ==============================
+// TUTUP MODAL DENGAN ESC
+// ==============================
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        tutupLogin();
+
+    }
+
+});
