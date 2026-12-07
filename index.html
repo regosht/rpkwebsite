@@ -8,206 +8,112 @@
 
     <title>RPK | Riza Parfum Kendal</title>
 
-    <meta name="description"
-        content="RPK menghadirkan parfum premium dengan aroma elegan dan berkelas untuk menunjang kepercayaan diri Anda.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<header>
 
-    <header>
+    <div class="logo">
+        <img src="img/Logo.png" alt="Logo">
+    </div>
 
-        <div class="logo">
-            <img src="img/Logo.png" alt="Logo RPK">
-        </div>
+    <nav>
 
-        <nav>
+        <a href="#">Home</a>
 
-            <a href="#">Home</a>
+        <a href="#produk">Produk</a>
 
-            <a href="#produk">Produk</a>
+        <span id="userInfo"></span>
 
-            <span id="userInfo"></span>
+        <button
+            id="authBtn"
+            class="login-btn"
+            onclick="bukaLogin()">
+
+            Login
+
+        </button>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Luxury Fragrance</h1>
+
+        <p>
+            RPK menghadirkan parfum premium
+            dengan aroma elegan dan berkelas.
+        </p>
+
+        <button
+            onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">
+
+            Lihat Produk
+
+        </button>
+
+    </div>
+
+</section>
+
+<section id="produk">
+
+    <h2>Produk Kami</h2>
+
+    <div class="produk-container">
+
+        <div class="card" id="card1">
+
+            <img src="img/images1.jpg">
+
+            <h3>Jaques Yves Imaginary</h3>
+
+            <p>Fresh • Citrus • Woody</p>
+
+            <h4>Rp 330.000</h4>
 
             <button
-                id="authBtn"
-                class="login-btn"
-                onclick="bukaLogin()">
+                onclick="pilihProduk('Jaques Yves Imaginary',330000,'card1')">
 
-                Login
-
-            </button>
-
-        </nav>
-
-    </header>
-
-    <!-- HERO -->
-
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <h1>Luxury Fragrance</h1>
-
-            <p>
-                RPK menghadirkan pilihan parfum premium yang
-                terinspirasi dari keindahan aroma berkelas dunia.
-                Dengan perpaduan komposisi wewangian yang harmonis,
-                setiap varian menawarkan karakter yang unik,
-                elegan, dan memikat.
-
-                Kami percaya bahwa aroma yang tepat mampu membangun
-                rasa percaya diri, memperkuat kesan pertama,
-                serta menjadi bagian dari cerita dan perjalanan
-                setiap individu.
-            </p>
-
-            <button onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">
-
-                Lihat Produk
+                Beli
 
             </button>
 
         </div>
 
-    </section>
+        <div class="card" id="card2">
 
-    <!-- PRODUK -->
+            <img src="img/perfume-jacques-yves-l_infinite-fragrance-world-100ml.webp">
 
-    <section id="produk">
+            <h3>L Infinite</h3>
 
-        <h2>Produk Kami</h2>
+            <p>Sweet • Amber • Musky</p>
 
-        <div class="produk-container">
+            <h4>Rp 195.000</h4>
 
-            <!-- PRODUK 1 -->
+            <button
+                onclick="pilihProduk('L Infinite',195000,'card2')">
 
-            <div class="card" id="card1">
-
-                <img
-                    src="img/images1.jpg"
-                    alt="Jaques Yves Imaginary">
-
-                <h3>Jaques Yves Imaginary</h3>
-
-                <p>
-                    Fresh • Citrus • Woody
-                </p>
-
-                <h4>Rp 330.000</h4>
-
-                <button>
-                    Beli
-                </button>
-
-            </div>
-
-            <!-- PRODUK 2 -->
-
-            <div class="card" id="card2">
-
-                <img
-                    src="img/perfume-jacques-yves-l_infinite-fragrance-world-100ml.webp"
-                    alt="L Infinite">
-
-                <h3>L Infinite</h3>
-
-                <p>
-                    Sweet • Amber • Musky
-                </p>
-
-                <h4>Rp 195.000</h4>
-
-                <button>
-                    Beli
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <div class="footer-content">
-
-            <h3>RPK</h3>
-
-            <p>
-                Premium Fragrance Collection
-            </p>
-
-            <div class="social">
-
-                <a href="#" aria-label="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-
-                <a href="#" aria-label="WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-
-                <a href="#" aria-label="TikTok">
-                    <i class="fab fa-tiktok"></i>
-                </a>
-
-            </div>
-
-            <p class="copyright">
-                © 2026 RPK | Riza Parfum Kendal
-            </p>
-
-        </div>
-
-    </footer>
-
-    <!-- LOGIN MODAL -->
-
-    <div id="loginModal" class="modal">
-
-        <div class="modal-content">
-
-            <span
-                class="close"
-                onclick="tutupLogin()">
-
-                &times;
-
-            </span>
-
-            <h2>Login Member</h2>
-
-            <input
-                type="text"
-                id="username"
-                placeholder="Masukkan Username">
-
-            <input
-                type="password"
-                id="password"
-                placeholder="Masukkan Password">
-
-            <button onclick="login()">
-
-                <i class="fa-solid fa-right-to-bracket"></i>
-                Login
+                Beli
 
             </button>
 
@@ -215,8 +121,98 @@
 
     </div>
 
-    <script src="script.js"></script>
+</section>
+
+<!-- CHECKOUT -->
+
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="tutupModal()">
+
+            &times;
+
+        </span>
+
+        <h2>Checkout</h2>
+
+        <input type="text"
+               id="nama"
+               placeholder="Nama">
+
+        <input type="text"
+               id="produkDipilih"
+               readonly>
+
+        <input type="text"
+               id="harga"
+               readonly>
+
+        <input type="number"
+               id="jumlah"
+               min="1"
+               value="1"
+               oninput="hitungTotal()">
+
+        <input type="text"
+               id="total"
+               readonly>
+
+        <button onclick="checkout()">
+
+            <i class="fab fa-whatsapp"></i>
+            Pesan WhatsApp
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginModal" class="modal">
+
+    <div class="modal-content login-box">
+
+        <span class="close"
+              onclick="tutupLogin()">
+
+            &times;
+
+        </span>
+
+        <h2>Login Member</h2>
+
+        <input type="text"
+               id="username"
+               placeholder="Username">
+
+        <input type="password"
+               id="password"
+               placeholder="Password">
+
+        <button onclick="login()">
+
+            Login
+
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <h3>RPK</h3>
+
+    <p>Premium Fragrance Collection</p>
+
+</footer>
+
+<script src="script.js"></script>
 
 </body>
-
 </html>
