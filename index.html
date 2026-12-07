@@ -1,24 +1,27 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>RPK | Riza Parfum Kendal</title>
 
     <meta name="description"
-          content="RPK menghadirkan parfum premium dengan aroma elegan dan berkelas untuk menunjang kepercayaan diri Anda.">
+        content="RPK menghadirkan parfum premium dengan aroma elegan dan berkelas untuk menunjang kepercayaan diri Anda.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 
 <body>
@@ -32,9 +35,22 @@
         </div>
 
         <nav>
+
             <a href="#">Home</a>
+
             <a href="#produk">Produk</a>
-            <a href="#checkout">Checkout</a>
+
+            <span id="userInfo"></span>
+
+            <button
+                id="authBtn"
+                class="login-btn"
+                onclick="bukaLogin()">
+
+                Login
+
+            </button>
+
         </nav>
 
     </header>
@@ -60,9 +76,10 @@
                 setiap individu.
             </p>
 
-            <button
-                onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">
+            <button onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">
+
                 Lihat Produk
+
             </button>
 
         </div>
@@ -93,8 +110,7 @@
 
                 <h4>Rp 330.000</h4>
 
-                <button
-                    onclick="pilihProduk('Jaques Yves Imaginary',330000,'card1')">
+                <button>
                     Beli
                 </button>
 
@@ -116,88 +132,8 @@
 
                 <h4>Rp 195.000</h4>
 
-                <button
-                    onclick="pilihProduk('L Infinite',195000,'card2')">
+                <button>
                     Beli
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- CHECKOUT -->
-
-    <section id="checkout">
-
-        <div class="modal" id="modal">
-
-            <div class="modal-content">
-
-                <span
-                    class="close"
-                    onclick="tutupModal()">
-                    &times;
-                </span>
-
-                <h2>Checkout</h2>
-
-                <label for="nama">
-                    Nama
-                </label>
-
-                <input
-                    type="text"
-                    id="nama"
-                    placeholder="Masukkan nama Anda">
-
-                <label for="produkDipilih">
-                    Produk
-                </label>
-
-                <input
-                    type="text"
-                    id="produkDipilih"
-                    readonly>
-
-                <label for="harga">
-                    Harga
-                </label>
-
-                <input
-                    type="text"
-                    id="harga"
-                    readonly>
-
-                <label for="jumlah">
-                    Jumlah
-                </label>
-
-                <input
-                    type="number"
-                    id="jumlah"
-                    value="1"
-                    min="1"
-                    oninput="hitungTotal()">
-
-                <label for="total">
-                    Total
-                </label>
-
-                <input
-                    type="text"
-                    id="total"
-                    readonly>
-
-                <button
-                    type="button"
-                    onclick="checkout()">
-
-                    <i class="fa-brands fa-whatsapp"></i>
-
-                    Pesan via WhatsApp
-
                 </button>
 
             </div>
@@ -220,18 +156,15 @@
 
             <div class="social">
 
-                <a href="#"
-                   aria-label="Instagram">
+                <a href="#" aria-label="Instagram">
                     <i class="fab fa-instagram"></i>
                 </a>
 
-                <a href="#"
-                   aria-label="WhatsApp">
+                <a href="#" aria-label="WhatsApp">
                     <i class="fab fa-whatsapp"></i>
                 </a>
 
-                <a href="#"
-                   aria-label="TikTok">
+                <a href="#" aria-label="TikTok">
                     <i class="fab fa-tiktok"></i>
                 </a>
 
@@ -245,7 +178,45 @@
 
     </footer>
 
+    <!-- LOGIN MODAL -->
+
+    <div id="loginModal" class="modal">
+
+        <div class="modal-content">
+
+            <span
+                class="close"
+                onclick="tutupLogin()">
+
+                &times;
+
+            </span>
+
+            <h2>Login Member</h2>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Masukkan Username">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan Password">
+
+            <button onclick="login()">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+                Login
+
+            </button>
+
+        </div>
+
+    </div>
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
