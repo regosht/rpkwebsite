@@ -1,25 +1,26 @@
-/* ==========================================
-   RPK - RIZA PARFUM KENDAL
-   SCRIPT.JS FINAL
-========================================== */
-
 let hargaProduk = 0;
 
-/* ==========================================
-   PILIH PRODUK
-========================================== */
+/* CHECKOUT */
 
-function pilihProduk(nama, harga, id) {
+function pilihProduk(nama,harga,id){
 
-    document.querySelectorAll(".card").forEach(card => {
-        card.classList.remove("selected");
-    });
+    document
+        .querySelectorAll(".card")
+        .forEach(card =>
+            card.classList.remove("selected")
+        );
 
-    document.getElementById(id).classList.add("selected");
+    document
+        .getElementById(id)
+        .classList.add("selected");
 
-    document.getElementById("produkDipilih").value = nama;
+    document
+        .getElementById("produkDipilih")
+        .value = nama;
 
-    document.getElementById("harga").value =
+    document
+        .getElementById("harga")
+        .value =
         "Rp " + harga.toLocaleString("id-ID");
 
     hargaProduk = harga;
@@ -29,398 +30,186 @@ function pilihProduk(nama, harga, id) {
     bukaModal();
 }
 
-/* ==========================================
-   HITUNG TOTAL
-========================================== */
+function hitungTotal(){
 
-function hitungTotal() {
+    let jumlah =
+        parseInt(
+            document.getElementById("jumlah").value
+        ) || 1;
 
-    const jumlah =
-        parseInt(document.getElementById("jumlah").value) || 1;
+    let total = jumlah * hargaProduk;
 
-    const total = jumlah * hargaProduk;
-
-    document.getElementById("total").value =
-        "Rp " + total.toLocaleString("id-ID");
+    document
+        .getElementById("total")
+        .value =
+        "Rp " +
+        total.toLocaleString("id-ID");
 }
 
-/* ==========================================
-   BUKA MODAL
-========================================== */
+function bukaModal(){
 
-function bukaModal() {
-
-    document.getElementById("modal").style.display = "flex";
-
-    document.body.style.overflow = "hidden";
+    document
+        .getElementById("modal")
+        .style.display = "flex";
 }
 
-/* ==========================================
-   TUTUP MODAL
-========================================== */
+function tutupModal(){
 
-function tutupModal() {
-
-    document.getElementById("modal").style.display = "none";
-
-    document.body.style.overflow = "auto";
-
-    document.querySelectorAll(".card").forEach(card => {
-        card.classList.remove("selected");
-    });
+    document
+        .getElementById("modal")
+        .style.display = "none";
 }
 
-/* ==========================================
-   CHECKOUT WHATSAPP
-========================================== */
+function checkout(){
 
-function checkout() {
+    let nama =
+        document.getElementById("nama").value;
 
-    const nama =
-        document.getElementById("nama").value.trim();
+    if(!nama){
 
-    const produk =
-        document.getElementById("produkDipilih").value;
-
-    const jumlah =
-        document.getElementById("jumlah").value;
-
-    const total =
-        document.getElementById("total").value;
-
-    if (!nama) {
-
-        alert("Silakan masukkan nama terlebih dahulu.");
-
-        document.getElementById("nama").focus();
-
+        alert("Masukkan Nama");
         return;
     }
 
-    const pesan =
-`Halo RPK 👋
+    let produk =
+        document.getElementById("produkDipilih").value;
 
-Saya ingin memesan parfum.
+    let jumlah =
+        document.getElementById("jumlah").value;
 
-👤 Nama : ${nama}
-🧴 Produk : ${produk}
-📦 Jumlah : ${jumlah}
-💰 Total : ${total}
+    let total =
+        document.getElementById("total").value;
 
-Mohon diproses ya, terima kasih.`;
+    let pesan =
+`Halo RPK
+Nama: ${nama}
+Produk: ${produk}
+Jumlah: ${jumlah}
+Total: ${total}`;
 
-    const nomorWA = "6285165814941";
+    let url =
+`https://wa.me/6285165814941?text=${encodeURIComponent(pesan)}`;
 
-    const url =
-        `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-
-    window.open(url, "_blank");
-
-    resetForm();
-
-    tutupModal();
+    window.open(url,"_blank");
 }
 
-/* ==========================================
-   RESET FORM
-========================================== */
+/* LOGIN */
 
-function resetForm() {
+window.addEventListener("load", () => {
 
-    document.getElementById("nama").value = "";
-    document.getElementById("produkDipilih").value = "";
-    document.getElementById("harga").value = "";
-    document.getElementById("jumlah").value = 1;
-    document.getElementById("total").value = "";
-}
-
-/* ==========================================
-   CLOSE MODAL SAAT KLIK AREA GELAP
-========================================== */
-
-window.addEventListener("click", function (e) {
-
-    const modal = document.getElementById("modal");
-
-    if (e.target === modal) {
-        tutupModal();
-    }
-
-});
-
-/* ==========================================
-   ESC UNTUK TUTUP MODAL
-========================================== */
-
-document.addEventListener("keydown", function (e) {
-
-    if (e.key === "Escape") {
-
-        const modal =
-            document.getElementById("modal");
-
-        if (modal.style.display === "flex") {
-            tutupModal();
-        }
-    }
-
-});
-
-/* ==========================================
-   SCROLL REVEAL ANIMATION
-========================================== */
-
-const cards = document.querySelectorAll(".card");
-
-const observer = new IntersectionObserver(
-
-(entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("show");
-
-            observer.unobserve(entry.target);
-        }
-
-    });
-
-},
-{
-    threshold: 0.15
-}
-
-);
-
-cards.forEach(card => {
-
-    observer.observe(card);
-
-});
-
-/* ==========================================
-   HEADER SHADOW SAAT SCROLL
-========================================== */
-
-window.addEventListener("scroll", () => {
-
-    const header = document.querySelector("header");
-
-    if (!header) return;
-
-    if (window.scrollY > 50) {
-
-        header.style.boxShadow =
-            "0 10px 30px rgba(0,0,0,.08)";
-
-    } else {
-
-        header.style.boxShadow =
-            "0 3px 10px rgba(0,0,0,.08)";
-    }
-
-});
-
-/* ==========================================
-   ACTIVE MENU NAVIGATION
-========================================== */
-
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 150;
-
-        const sectionHeight =
-            section.clientHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-        ) {
-            current = section.getAttribute("id");
-        }
-
-    });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (
-            current &&
-            link.getAttribute("href") === "#" + current
-        ) {
-            link.classList.add("active");
-        }
-
-    });
-});
-
-/* ==========================================
-   PRELOAD TOTAL
-========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    hitungTotal();
-
-});
-
-// ==============================
-// CEK STATUS LOGIN SAAT LOAD
-// ==============================
-
-window.onload = function () {
-
-    const loginStatus = localStorage.getItem("isLogin");
-    const username = localStorage.getItem("username");
-
-    if (loginStatus === "true") {
-
-        document.getElementById("authBtn").textContent =
-            "Logout";
-
-        document.getElementById("authBtn").onclick =
-            logout;
-
-        document.getElementById("userInfo").textContent =
-            "Halo, " + username;
-
-    }
-
-};
-
-// ==============================
-// BUKA MODAL LOGIN
-// ==============================
-
-function bukaLogin() {
-
-    document.getElementById("loginModal")
-        .style.display = "flex";
-
-}
-
-// ==============================
-// TUTUP MODAL LOGIN
-// ==============================
-
-function tutupLogin() {
-
-    document.getElementById("loginModal")
-        .style.display = "none";
-
-}
-
-// ==============================
-// LOGIN
-// ==============================
-
-function login() {
+    const status =
+        localStorage.getItem("isLogin");
 
     const username =
-        document.getElementById("username").value.trim();
+        localStorage.getItem("username");
+
+    if(status === "true"){
+
+        document
+            .getElementById("authBtn")
+            .textContent = "Logout";
+
+        document
+            .getElementById("authBtn")
+            .onclick = logout;
+
+        document
+            .getElementById("userInfo")
+            .textContent =
+            "Halo, " + username;
+    }
+});
+
+function bukaLogin(){
+
+    document
+        .getElementById("loginModal")
+        .style.display = "flex";
+}
+
+function tutupLogin(){
+
+    document
+        .getElementById("loginModal")
+        .style.display = "none";
+}
+
+function login(){
+
+    const username =
+        document.getElementById("username").value;
 
     const password =
-        document.getElementById("password").value.trim();
+        document.getElementById("password").value;
 
-    // Akun Default
-    if (username === "admin" &&
-        password === "12345") {
+    if(
+        username === "admin" &&
+        password === "12345"
+    ){
 
-        localStorage.setItem("isLogin", "true");
-        localStorage.setItem("username", username);
+        localStorage.setItem("isLogin","true");
+        localStorage.setItem("username",username);
 
-        document.getElementById("authBtn").textContent =
-            "Logout";
+        document
+            .getElementById("authBtn")
+            .textContent = "Logout";
 
-        document.getElementById("authBtn").onclick =
-            logout;
+        document
+            .getElementById("authBtn")
+            .onclick = logout;
 
-        document.getElementById("userInfo").textContent =
+        document
+            .getElementById("userInfo")
+            .textContent =
             "Halo, " + username;
 
-        alert("Login Berhasil!");
-
         tutupLogin();
 
-    } else {
-
-        alert("Username atau Password Salah!");
+        alert("Login Berhasil");
 
     }
+    else{
 
-}
-
-// ==============================
-// LOGOUT
-// ==============================
-
-function logout() {
-
-    const konfirmasi = confirm(
-        "Apakah Anda yakin ingin logout?"
-    );
-
-    if (konfirmasi) {
-
-        localStorage.removeItem("isLogin");
-        localStorage.removeItem("username");
-
-        document.getElementById("authBtn").textContent =
-            "Login";
-
-        document.getElementById("authBtn").onclick =
-            bukaLogin;
-
-        document.getElementById("userInfo").textContent =
-            "";
-
-        document.getElementById("username").value = "";
-        document.getElementById("password").value = "";
-
-        alert("Logout Berhasil!");
+        alert("Username atau Password Salah");
 
     }
-
 }
 
-// ==============================
-// TUTUP MODAL JIKA KLIK DI LUAR
-// ==============================
+function logout(){
 
-window.addEventListener("click", function (event) {
+    localStorage.removeItem("isLogin");
+    localStorage.removeItem("username");
 
-    const modal =
-        document.getElementById("loginModal");
+    document
+        .getElementById("authBtn")
+        .textContent = "Login";
 
-    if (event.target === modal) {
+    document
+        .getElementById("authBtn")
+        .onclick = bukaLogin;
 
+    document
+        .getElementById("userInfo")
+        .textContent = "";
+}
+
+window.addEventListener("click",(e)=>{
+
+    if(e.target === document.getElementById("modal"))
+        tutupModal();
+
+    if(e.target === document.getElementById("loginModal"))
         tutupLogin();
-
-    }
 
 });
 
-// ==============================
-// TUTUP MODAL DENGAN ESC
-// ==============================
+document.addEventListener(
+"keydown",
+function(e){
 
-document.addEventListener("keydown", function (event) {
+    if(e.key === "Escape"){
 
-    if (event.key === "Escape") {
-
+        tutupModal();
         tutupLogin();
-
     }
-
 });
